@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# Logs
+logs/
+*.log
+
+# Application runtime data (NOT benchmark results - those live under
+# bench/results/ and analysis/results/, which are intentionally
+# tracked). This ignores only the live web-demo's own trace file.
+trace/results/application_events.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

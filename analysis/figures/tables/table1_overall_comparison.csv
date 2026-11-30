@@ -1,0 +1,5 @@
+configuration,n,mean_latency_ms,median_latency_ms,relative_change_vs_C0_pct,action_hit_rate_pct,token_acceptance_simulated_pct,statistical_interpretation_vs_C0
+C0,120,1570.3,1462.8,0.0,,,reference
+C2,120,1411.4,1328.1,10.12,28.6,,not significant (Holm-corrected)
+C3,120,1374.8,1219.2,12.45,28.6,95.3,not significant (Holm-corrected)
+C4,120,1393.3,1197.9,11.27,28.6,94.7,not significant (Holm-corrected)

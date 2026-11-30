@@ -1,0 +1,20 @@
+# Runtime dependencies for the FastAPI backend AND the mock tool server.
+#
+# Pinned to the versions currently installed and verified in this project's
+# .venv (the same versions every experiment and the local demo were run
+# against). This file exists for DEPLOYMENT only - it does not change how any
+# benchmark or analysis script runs locally.
+#
+# Scope check (verified by inspecting every import in backend/ and tools/):
+# the backend imports only fastapi/pydantic plus this project's own pure-Python
+# modules (tools, runtime, spec, sched, bench.workloads, trace). It does NOT
+# need pandas or numpy - those are used only by the analysis/benchmark scripts,
+# which are not part of the deployed application.
+
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+
+# Test-only (backend/test_api.py uses fastapi.testclient, which requires httpx).
+# Not needed to serve the application - install separately in CI if desired:
+# httpx==0.28.1

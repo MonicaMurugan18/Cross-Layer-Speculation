@@ -1,0 +1,35 @@
+# Keep research artifacts, local environments, and build output OUT of images.
+# The deployed application never reads any of these.
+
+# Research data and analysis - never needed at runtime, and must not be
+# shipped/mutated in a container.
+bench/results/
+analysis/
+trace/results/
+benchmark/
+experiments/
+docs/
+
+# Local environments and caches
+.venv/
+.venv_llm/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Secrets / env files (never bake into an image)
+.env
+.env.*
+!.env.example
+
+# VCS / editor / OS
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

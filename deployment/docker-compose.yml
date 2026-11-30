@@ -1,0 +1,61 @@
+# Local/production-like orchestration of the three processes this demo needs.
+#
+# Run from the REPOSITORY ROOT (build contexts are the repo root):
+#   docker compose -f deployment/docker-compose.yml up --build
+#
+# Then open http://localhost:8080
+#
+# Only the frontend is published to the host. The backend and the mock tool
+# server stay on the internal network - the mock tool server in particular has
+# no authentication and is not intended to be publicly reachable.
+
+services:
+  tools:
+    # Mock tool server (tools/server.py), from the same image as the backend.
+    build:
+      context: ..
+      dockerfile: deployment/backend.Dockerfile
+    # --host 0.0.0.0 so the backend container can reach it (its own default is
+    # 127.0.0.1, which would only accept connections from inside this container).
+    command: ["python", "tools/server.py", "--latency-profile", "fast", "--host", "0.0.0.0", "--port", "8000"]
+    expose:
+      - "8000"
+    # Deliberately NO `ports:` - not published to the host or the internet.
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deployment/backend.Dockerfile
+    environment:
+      APP_ENV: production
+      APP_PORT: "8001"
+      # Reach the mock tool server by its service name on the internal network.
+      MOCK_SERVER_URL: http://tools:8000
+      # With the nginx /api proxy the browser is same-origin, so no cross-origin
+      # request is made and this list is unused. Kept explicit (never "*") in
+      # case the frontend is served from a different origin instead.
+      CORS_ORIGINS: http://localhost:8080
+      JOINT_BUDGET: "2"
+    expose:
+      - "8001"
+    # Uncomment ONLY if you need to reach the API directly from the host:
+    # ports:
+    #   - "8001:8001"
+    depends_on:
+      - tools
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deployment/frontend.Dockerfile
+      args:
+        # Empty = same-origin relative requests via the nginx /api proxy.
+        # Set to <BACKEND_URL> instead if the backend is on a different origin.
+        VITE_API_BASE_URL: ""
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

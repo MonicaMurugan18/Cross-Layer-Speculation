@@ -1,0 +1,4 @@
+profile,c3_mean_total_latency_ms,c4_mean_total_latency_ms,c4_vs_c3_total_latency_delta_ms,c4_vs_c3_total_latency_speedup_pct,c4_vs_c3_t_stat,c4_vs_c3_significant_p05,c4_vs_c3_overhead_delta_ms,c0_mean_total_latency_ms,c4_vs_c0_total_latency_delta_ms,c4_vs_c0_total_latency_speedup_pct,c4_vs_c0_t_stat,c4_vs_c0_significant_p05
+fast,19.627,19.57,-0.057,0.29,-0.034,False,-0.023,,,,,
+medium,82.025,77.441,-4.584,5.589,-1.324,False,-0.038,,,,,
+slow,572.438,555.169,-17.269,3.017,-0.624,False,-0.029,572.176,-17.007,2.972,-0.328,False

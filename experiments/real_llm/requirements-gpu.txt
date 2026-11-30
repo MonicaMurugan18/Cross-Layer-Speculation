@@ -1,0 +1,46 @@
+# Placeholder dependency list for the FUTURE real-LLM speculative
+# decoding experiment (experiments/real_llm/). NOT installed on this
+# machine - this machine has no NVIDIA GPU (see ENVIRONMENT.md).
+#
+# DO NOT `pip install -r` this file until:
+#   1. You are on a machine with a verified NVIDIA CUDA GPU
+#      (checked via `nvidia-smi`, per ENVIRONMENT.md Section 1).
+#   2. You have created and activated the isolated `.venv_llm`
+#      environment (README.md Stage 2) - NOT this project's existing
+#      `.venv`, which the mock-tool prototype and FastAPI backend
+#      depend on.
+#   3. You have identified the target machine's CUDA driver version
+#      and selected a matching PyTorch build from
+#      https://pytorch.org/get-started/locally/ (the CUDA-tagged
+#      wheel index, not the default PyPI CPU build).
+#   4. You have checked the currently supported/latest stable vLLM
+#      release and its stated PyTorch/CUDA compatibility at
+#      https://docs.vllm.ai/ (or `pip index versions vllm`) - do not
+#      assume the version pinned below (there isn't one) or any
+#      version from memory.
+#
+# No version numbers are pinned here on purpose: pinning a
+# torch/vllm/CUDA combination without having verified it against the
+# actual target machine risks installing something incompatible, or
+# silently falling back to a CPU-only build that would then produce
+# fake "GPU" results. Fill in exact versions only after Stage 1-5 of
+# README.md are complete on the real machine, and record what was
+# actually installed in ENVIRONMENT.md (Section 2.3) and/or a
+# `pip freeze > experiments/real_llm/pip_freeze_llm.txt` snapshot.
+
+# --- Core (install with a CUDA-matched index URL, not plain `pip install torch`) ---
+# torch                     # pin exact version + CUDA build after Stage 1-3
+# torchvision               # only if actually needed by the chosen model/tooling
+# vllm                      # pin exact version after Stage 4-5's API verification
+
+# --- Model loading / tokenization ---
+# transformers              # pin a version known compatible with the installed vllm
+# accelerate
+# safetensors
+
+# --- Experiment bookkeeping (safe to install early, no GPU required) ---
+# pandas                    # for results CSV handling, consistent with bench/ and analysis/
+# pyyaml                    # for reading config.example.yaml-based configs
+
+# --- Optional, only if the verified vLLM API / metrics collection needs it ---
+# pynvml                    # for GPU memory/utilization readouts, if not exposed by vLLM itself

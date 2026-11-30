@@ -1,0 +1,14 @@
+config,profile,n_requests,mean_total_latency_ms,median_total_latency_ms,min_total_latency_ms,max_total_latency_ms,std_total_latency_ms,mean_tool_wait_ms,tool_wait_pct_of_total,mean_speculation_overhead_ms,action_hit_rate_pct,action_rollback_count,mean_tokens_drafted,mean_tokens_accepted,token_overall_acceptance_rate_pct,token_full_accept_rate_pct,token_rollback_count,budget,speculative_action_calls_issued,speculative_action_calls_reused_hit,speculative_action_calls_wasted_miss,speculative_token_drafts_issued,mean_slots_used,budget_utilization_pct,mean_tool_calls_made
+C0_baseline,slow,10,572.176,609.156,325.336,819.678,148.812,571.66,99.91,0.0,,0,,,,,0,,,,,,,,
+C1_token_only,fast,50,30.403,31.232,14.705,50.654,7.799,29.917,98.401,0.024,,0,3.3,3.1,93.939,90.0,5,,,,,,,,
+C1_token_only,medium,50,82.727,79.382,45.738,125.046,16.73,81.862,98.955,0.032,,0,3.3,3.1,93.939,90.0,5,,,,,,,,
+C1_token_only,slow,50,564.529,592.313,312.425,799.54,145.42,563.84,99.878,0.028,,0,3.3,3.1,93.939,90.0,5,,,,,,,,
+C2_action_only,fast,50,26.829,30.407,6.309,47.942,9.594,26.433,98.522,0.083,100.0,0,,,,,0,,,,,,,,
+C2_action_only,medium,50,79.608,77.969,47.072,109.959,17.226,78.911,99.125,0.095,100.0,0,,,,,0,,,,,,,,
+C2_action_only,slow,50,563.668,558.847,315.245,856.961,143.933,563.106,99.9,0.091,100.0,0,,,,,0,,,,,,,,
+C3_naive_both,fast,50,19.627,15.758,14.335,46.638,7.682,18.628,94.908,0.114,100.0,0,3.3,3.1,93.939,90.0,5,,,,,,,,
+C3_naive_both,medium,50,82.025,78.624,46.148,110.763,15.165,80.995,98.744,0.127,100.0,0,3.3,3.1,93.939,90.0,5,,,,,,,,
+C3_naive_both,slow,50,572.438,596.671,327.323,767.677,121.962,571.38,99.815,0.116,100.0,0,3.3,3.1,93.939,90.0,5,,,,,,,,
+C4_scheduled,fast,50,19.57,15.558,13.911,46.983,9.165,17.858,91.256,0.091,100.0,0,3.3,3.1,93.939,90.0,5,2.0,35.0,35.0,0.0,50.0,1.7,85.0,1.0
+C4_scheduled,medium,50,77.441,77.67,32.317,115.516,19.228,75.927,98.045,0.089,100.0,0,3.3,3.1,93.939,90.0,5,2.0,35.0,35.0,0.0,50.0,1.7,85.0,1.0
+C4_scheduled,slow,50,555.169,562.888,299.687,799.441,152.851,553.702,99.736,0.087,100.0,0,3.3,3.1,93.939,90.0,5,2.0,35.0,35.0,0.0,50.0,1.7,85.0,1.0

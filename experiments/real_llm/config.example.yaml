@@ -1,0 +1,47 @@
+# Configuration TEMPLATE for the future real-LLM speculative decoding
+# experiment. Not consumed by any code yet - no runner exists in this
+# repository at this time (see README.md "DO NOT IMPLEMENT THE
+# BENCHMARK YET"). Copy to config.yaml and fill in once actually
+# running on a verified NVIDIA CUDA machine.
+#
+# Every "PROVISIONAL" value below is a placeholder for planning
+# purposes only - it has not been validated against real GPU VRAM or
+# against the installed vLLM version's actual supported parameters
+# (see ENVIRONMENT.md Section 3). Do not treat any speculation-related
+# field here as confirmed-supported syntax until verified.
+
+experiment:
+  name: real_c4_pilot        # PROVISIONAL - a short id for this run, used in output filenames
+  repetitions: 10             # matches the repetition count used throughout bench/ for comparability
+  seed: 42                    # matches the seed convention used in bench/*.py where applicable
+
+models:
+  draft: Qwen2.5-0.5B-Instruct   # PROVISIONAL - see README.md Section C; re-verify against target GPU VRAM
+  target: Qwen2.5-7B-Instruct    # PROVISIONAL - see README.md Section C; re-verify against target GPU VRAM
+
+generation:
+  max_new_tokens: 128         # PROVISIONAL - tune once real latency/VRAM tradeoffs are observed
+  temperature: 0.0            # 0.0 = deterministic/greedy, for reproducibility (README.md Section G)
+  top_p: 1.0                  # no nucleus sampling at temperature 0.0; kept explicit for clarity
+
+speculation:
+  enabled: true
+  num_speculative_tokens: 5   # PROVISIONAL - confirm this exact parameter name/semantics against
+                               # the installed vLLM version's actual API (README.md Stage 5) before use
+
+hardware:
+  gpu: "UNKNOWN - fill in from nvidia-smi on the target machine"
+  expected_vram_gb: null      # PROVISIONAL - fill in only after `nvidia-smi` confirms actual VRAM
+
+benchmark:
+  workloads:
+    - simple
+    - medium
+    - complex                 # conceptual categories, mirroring bench/workloads.py's complexity labels
+                               # (see README.md Section G - not claimed statistically comparable to
+                               # the mock-tool prototype's own workload set unless conditions are controlled)
+  warmup_runs: 3               # discard from measurement; lets CUDA kernels/caches warm up
+  measured_runs: 10            # should match experiment.repetitions above
+
+output:
+  directory: experiments/real_llm/results   # NEW output only - never bench/results/ or analysis/results/

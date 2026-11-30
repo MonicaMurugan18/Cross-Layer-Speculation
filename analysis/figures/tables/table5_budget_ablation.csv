@@ -1,0 +1,4 @@
+configuration,n,mean_latency_ms,median_latency_ms,budget_utilization_pct,mean_max_total_slots,max_observed_total_slots,statistical_interpretation
+C4@budget=1,120,1424.9,1245.4,83.3,0.833,1,not significant vs. other budgets (Holm-corrected)
+C4@budget=2,120,1414.9,1320.6,62.5,1.25,2,not significant vs. other budgets (Holm-corrected)
+C4@budget=3,120,1375.5,1270.5,41.7,1.25,2,not significant vs. other budgets (Holm-corrected)

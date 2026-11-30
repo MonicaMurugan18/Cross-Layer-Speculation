@@ -1,0 +1,16 @@
+csv,rows,workloads,duplicate_pairs,failed_rows,status
+c0_multistep.csv,120,12,0,0,OK
+c2_multistep.csv,120,12,0,0,OK
+c3_multistep.csv,120,12,0,0,OK
+c4_multistep.csv,120,12,0,0,OK
+c4_budget1_multistep.csv,120,12,0,0,OK
+c4_budget2_multistep.csv,120,12,0,0,OK
+c4_budget3_multistep.csv,120,12,0,0,OK
+c0_multistep_fast.csv,120,12,0,0,OK
+c2_multistep_fast.csv,120,12,0,0,OK
+c3_multistep_fast.csv,120,12,0,0,OK
+c4_multistep_fast.csv,120,12,0,0,OK
+c0_multistep_medium.csv,120,12,0,0,OK
+c2_multistep_medium.csv,120,12,0,0,OK
+c3_multistep_medium.csv,120,12,0,0,OK
+c4_multistep_medium.csv,120,12,0,0,OK

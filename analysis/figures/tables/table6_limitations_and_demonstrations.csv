@@ -1,0 +1,6 @@
+experiment,what_it_demonstrates,limitation
+C0/C2/C3/C4 overall comparison (slow),Mechanism correctness (0 budget violations); no statistically significant latency difference among configs after correction,"Mock tools, CPU timing, independent (unpaired) samples, single latency profile in this run"
+C4 budget ablation (1/2/3),Budget utilization falls as budget grows (diminishing returns); no significant latency difference across budgets,"Action speculation is budget-insensitive by policy design, so only token speculation is actually varied by budget"
+C3 vs C4@budget=1 contention,"Budget=1 is genuinely binding (quantified resource-allocation divergence); still no significant latency benefit, raw direction unfavorable to C4",Only tests token-suppression contention; action speculation was never actually constrained under any tested budget
+Fast/medium/slow profile sensitivity,"The null latency-difference pattern holds across all three tested tool-latency regimes, not just slow",Independent (unpaired) samples within each profile; only 3 fixed profiles tested
+Token speculation (all experiments),"A deterministic, reproducible SIMULATION of token-level speculative decoding behavior",NOT a real language model or real speculative decoding; no NVIDIA GPU/vLLM experiment has been executed in this project

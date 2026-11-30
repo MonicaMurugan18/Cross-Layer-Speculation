@@ -1,0 +1,7 @@
+profile,vs,unpaired_delta_ms,unpaired_t,unpaired_significant,paired_delta_ms,paired_t,paired_significant,n_pairs
+fast,C3,-0.56,-0.453,False,-0.56,-0.524,False,100
+fast,C0,-0.857,-0.677,False,-0.857,-0.676,False,100
+medium,C3,0.123,0.052,False,0.123,0.05,False,100
+medium,C0,2.07,0.969,False,2.07,1.1,False,100
+slow,C3,-39.126,-1.954,False,-39.126,-2.034,True,100
+slow,C0,-49.374,-2.379,True,-49.374,-2.563,True,100
